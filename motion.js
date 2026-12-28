@@ -36,6 +36,7 @@
     mark.remove();
 
     // Project successive rows of a moving mesh toward the viewer.
+    const accent = getComputedStyle(scene).getPropertyValue('--red').trim();
     const sparks = Array.from({length:54}, () => [Math.random(), Math.random(), Math.random()]);
     function sizeField() {
         const ratio = Math.min(1.5, devicePixelRatio);
@@ -66,7 +67,7 @@
             const depth = (row + (time*.95)%1)/26;
             const phase = depth*6 - time*.6;
             ctx.globalAlpha = Math.sin(depth*Math.PI) * .55;
-            ctx.strokeStyle = '#ff6551';
+            ctx.strokeStyle = accent;
             ctx.beginPath();
             for (let u=-4; u<=604; u+=4) {
                 const v = (u-300)/300 - x*.18;
@@ -76,7 +77,7 @@
             }
             ctx.stroke();
         }
-        ctx.fillStyle = '#ffe4ba';
+        ctx.fillStyle = '#fff';
         for(const [a,b,c] of sparks) {
             const life = (b+time*(.035+c*.055))%1;
             ctx.globalAlpha = Math.sin(life*Math.PI)*(.25+.7*c);
