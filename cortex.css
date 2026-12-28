@@ -74,12 +74,33 @@ pre {overflow:auto;margin:0;font:clamp(13px,1.4vw,17px)/1.7 var(--mono)}
 .keyword,.function {color:var(--red)}
 .comment {color:#a7a4aa}
 .string {color:#e6e6e6}
-.simple-benefits-grid,.blog-grid,.pricing-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#282829;border:var(--line)}
-.simple-benefit-card,.blog-card,.pricing-card {padding:clamp(22px,3vw,44px);background:#0c0c0d}
+.simple-benefits-grid,.pricing-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#282829;border:var(--line)}
+.simple-benefit-card,.pricing-card {padding:clamp(22px,3vw,44px);background:#0c0c0d}
 .simple-benefit-icon {font-size:36px}
-.simple-benefit-title,.blog-card-title {font-size:25px;margin:22px 0 14px}
-.blog-content,.pricing-card {display:flex;flex-direction:column;height:100%}
-details {margin-top:auto;padding-top:26px}
+.simple-benefit-title {font-size:25px;margin:22px 0 14px}
+.pricing-card {display:flex;flex-direction:column;height:100%}
+.lang-btn {display:flex;align-items:center;justify-content:center;gap:10px}
+.lang-btn img {object-fit:contain}
+.insights-list {border-top:var(--line)}
+.insight {display:grid;grid-template-columns:36% 1fr;gap:clamp(26px,5vw,82px);padding:clamp(26px,3vw,44px) 0;border-bottom:var(--line);align-items:start}
+.insight-art {
+    width:100%;display:block;
+    background:
+        radial-gradient(#0009 1px,transparent 1.3px) 0 0 / 4px 4px,
+        linear-gradient(#ffffff15 1px,transparent 1px) center / 40px 40px,
+        linear-gradient(90deg,#ffffff15 1px,transparent 1px) center / 40px 40px,
+        radial-gradient(ellipse at 50% 50%,red,#710000 42%,#100808 80%);
+}
+.insight:nth-child(2) .insight-art {background-position:0 0,center,center,center;background-size:4px 4px,40px 40px,40px 40px,150% 100%}
+.blog-content {max-width:620px;align-self:center}
+.blog-card-title {margin:14px 0 12px;font-size:clamp(24px,2.4vw,36px)}
+details {padding-top:18px}
+.blog-link {width:fit-content;font-weight:500}
+@media(max-width:768px){
+    .insight {grid-template-columns:1fr;gap:20px}
+    .lang-btn {flex-direction:column;gap:8px}
+    .lang-btn img {width:21px;height:21px}
+}
 details p {margin-top:16px}
 .pricing-toggle {max-width:460px;margin-bottom:30px}
 .toggle-btn {flex:auto}
@@ -118,7 +139,7 @@ footer {padding-bottom:0}
     .intro {padding-inline:26px}
     .button {padding-inline:16px;gap:12px}
     .simple-benefits-grid {grid-template-columns:repeat(2,1fr)}
-    .blog-grid,.pricing-grid {grid-template-columns:1fr}
+    .pricing-grid {grid-template-columns:1fr}
     .feature-list {margin:20px 0}
 }
 @media(max-width:768px){
