@@ -7,7 +7,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
     <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.6.0/uicons-thin-straight/css/uicons-thin-straight.css'>
     <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.6.0/uicons-thin-rounded/css/uicons-thin-rounded.css'>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=2">
     <!-- Updated: Use Cases section removed -->
 </head>
 <body>
@@ -15,29 +15,29 @@
         <div class="hero-container">
             <header class="hero-header">
                 <div class="brand">Cortex</div>
-                <button class="burger-menu" aria-label="Toggle menu">
+                <button class="burger-menu" aria-expanded="false" aria-controls="navigation" aria-label="Toggle menu">
                     <span></span>
                     <span></span>
                     <span></span>
                 </button>
-                <nav class="main-nav">
+                <nav class="main-nav" id="navigation">
                     <a href="#benefits">Features</a>
                     <a href="#how-it-works">How It Works</a>
                     <a href="#why-choose">Benefits</a>
                     <a href="#pricing">Pricing</a>
-                    <a href="#hero" class="button button-primary">Sign up</a>
+                    <a href="#faq" class="button button-primary">FAQ</a>
                 </nav>
                 <div class="header-cta">
-                    <a class="button button-primary" href="#hero">Sign up</a>
+                    <a class="button button-primary" href="#faq">FAQ</a>
                 </div>
             </header>
 
             <main class="hero-main">
-                <h1 class="hero-title">Build Custom <span class="framed-word"><span>Agents</span></span> For Your E-Commerce Strore</h1>
+                <h1 class="hero-title">Build Custom <span class="framed-word"><span>Agents</span></span> For Your E-Commerce Store</h1>
                 <p class="hero-subtitle">Empower your e-commerce store with intelligent AI agents that automate tasks, enhance customer experience, and drive sales.</p>
                 <div class="hero-actions">
-                    <a class="button button-primary" href="#">Get started</a>
-                    <a class="button button-secondary" href="#">Get a demo</a>
+                    <a class="button button-primary" href="#pricing">Get started</a>
+                    <a class="button button-secondary" href="#how-it-works">View code</a>
                 </div>
             </main>
         </div>
@@ -152,7 +152,10 @@
                         <span class="blog-date">Dec 15, 2024</span>
                         <h3 class="blog-card-title">How AI Agents Are Transforming E-Commerce</h3>
                         <p class="blog-excerpt">Discover how intelligent automation is reshaping online retail and driving unprecedented growth.</p>
-                        <a href="#" class="blog-link">Read more →</a>
+                        <details>
+                            <summary class="blog-link">Read more</summary>
+                            <p class="blog-excerpt">A shopper asks whether a jacket will arrive by Friday. An agent can check inventory and shipping cutoffs together, then show only the sizes and delivery options that meet the deadline.</p>
+                        </details>
                     </div>
                 </article>
                 <article class="blog-card">
@@ -160,7 +163,10 @@
                         <span class="blog-date">Dec 10, 2024</span>
                         <h3 class="blog-card-title">5 Ways to Boost Conversions with AI</h3>
                         <p class="blog-excerpt">Learn proven strategies to increase sales using personalized customer experiences.</p>
-                        <a href="#" class="blog-link">Read more →</a>
+                        <details>
+                            <summary class="blog-link">Read more</summary>
+                            <p class="blog-excerpt">Try matching search synonyms, suggesting compatible accessories, comparing sizes, estimating delivery dates and explaining return rules at checkout. Test one change at a time and track completed orders.</p>
+                        </details>
                     </div>
                 </article>
                 <article class="blog-card">
@@ -168,7 +174,10 @@
                         <span class="blog-date">Dec 5, 2024</span>
                         <h3 class="blog-card-title">The Future of Customer Support</h3>
                         <p class="blog-excerpt">Why 24/7 AI-powered support is becoming essential for modern e-commerce stores.</p>
-                        <a href="#" class="blog-link">Read more →</a>
+                        <details>
+                            <summary class="blog-link">Read more</summary>
+                            <p class="blog-excerpt">When a customer reports a damaged order after hours, an agent can collect the order number and photos. The next support shift can review the case without asking the customer to repeat the story.</p>
+                        </details>
                     </div>
                 </article>
             </div>
@@ -179,7 +188,7 @@
         <div class="pricing-container">
             <h2 class="pricing-title">Pricing</h2>
             <div class="pricing-toggle">
-                <button class="toggle-btn active" data-period="yearly">Yearly (15% off)</button>
+                <button class="toggle-btn active" data-period="yearly">Yearly (save up to 15%)</button>
                 <button class="toggle-btn" data-period="monthly">Monthly</button>
             </div>
             <div class="pricing-grid">
@@ -197,7 +206,7 @@
                         <li>✓ Email support</li>
                         <li>✓ Basic analytics</li>
                     </ul>
-                    <button class="button button-secondary">Get started</button>
+                    <button class="button button-secondary" aria-haspopup="dialog">View cost</button>
                 </div>
                 <div class="pricing-card popular">
                     <span class="popular-badge">Popular</span>
@@ -216,7 +225,7 @@
                         <li>✓ Custom integrations</li>
                         <li>✓ API access</li>
                     </ul>
-                    <button class="button button-primary">Get started</button>
+                    <button class="button button-primary" aria-haspopup="dialog">View cost</button>
                 </div>
                 <div class="pricing-card">
                     <h3 class="plan-name">Ultra</h3>
@@ -234,7 +243,7 @@
                         <li>✓ Custom integrations</li>
                         <li>✓ White-label options</li>
                     </ul>
-                    <button class="button button-secondary">Get started</button>
+                    <button class="button button-secondary" aria-haspopup="dialog">View cost</button>
                 </div>
             </div>
         </div>
@@ -247,7 +256,7 @@
                 <div class="faq-item">
                     <button class="faq-question">
                         <span>How quickly can I deploy an AI agent?</span>
-                        <span class="faq-icon">+</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
                     </button>
                     <div class="faq-answer">
                         <p>You can deploy your first AI agent in minutes. Simply import our SDK, configure your agent with a few lines of code, and deploy instantly to your e-commerce platform.</p>
@@ -256,7 +265,7 @@
                 <div class="faq-item">
                     <button class="faq-question">
                         <span>Which e-commerce platforms do you support?</span>
-                        <span class="faq-icon">+</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
                     </button>
                     <div class="faq-answer">
                         <p>We support all major e-commerce platforms including Shopify, WooCommerce, Magento, BigCommerce, and custom solutions via our REST API.</p>
@@ -265,7 +274,7 @@
                 <div class="faq-item">
                     <button class="faq-question">
                         <span>Can I customize the AI agents?</span>
-                        <span class="faq-icon">+</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
                     </button>
                     <div class="faq-answer">
                         <p>Absolutely! Our agents are fully customizable. You can modify their behavior, add custom tools, integrate with your existing systems, and train them on your specific data.</p>
@@ -274,7 +283,7 @@
                 <div class="faq-item">
                     <button class="faq-question">
                         <span>What kind of support do you offer?</span>
-                        <span class="faq-icon">+</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
                     </button>
                     <div class="faq-answer">
                         <p>We offer email support for Standard plans, priority support for Pro plans, and 24/7 dedicated support for Ultra plans. All plans include comprehensive documentation and community access.</p>
@@ -283,10 +292,10 @@
                 <div class="faq-item">
                     <button class="faq-question">
                         <span>Is there a free trial available?</span>
-                        <span class="faq-icon">+</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
                     </button>
                     <div class="faq-answer">
-                        <p>Yes! We offer a 14-day free trial with full access to all features. No credit card required to start.</p>
+                        <p>This portfolio demo lets you explore code examples and compare plans. Trial signup is unavailable.</p>
                     </div>
                 </div>
             </div>
@@ -298,11 +307,17 @@
             <h2 class="cta-title">Transform Your E-Commerce Store!</h2>
             <p class="cta-subtitle">Join thousands of businesses using AI agents to automate and scale</p>
             <div class="cta-actions">
-                <a class="button button-primary" href="#">Start Free Trial</a>
-                <a class="button button-secondary" href="#">Schedule Demo</a>
+                <a class="button button-primary" href="#pricing">Compare plans</a>
+                <a class="button button-secondary" href="#how-it-works">View code</a>
             </div>
         </div>
     </section>
+
+    <dialog id="cost" aria-labelledby="cost-title">
+        <h2 id="cost-title"></h2>
+        <p id="cost-total"></p>
+        <form method="dialog"><button class="button button-primary">Close</button></form>
+    </dialog>
 
     <footer class="footer">
         <div class="footer-container">
@@ -319,17 +334,14 @@
                     <a href="#pricing">Pricing</a>
                 </div>
                 <div class="footer-col">
-                    <h4 class="footer-heading">Company</h4>
-                    <a href="#">About</a>
+                    <h4 class="footer-heading">Resources</h4>
                     <a href="#blog">Blog</a>
-                    <a href="#">Careers</a>
-                    <a href="#">Contact</a>
+                    <a href="#faq">FAQ</a>
                 </div>
                 <div class="footer-col">
-                    <h4 class="footer-heading">Legal</h4>
-                    <a href="#">Privacy</a>
-                    <a href="#">Terms</a>
-                    <a href="#">Security</a>
+                    <h4 class="footer-heading">Project</h4>
+                    <a href="https://github.com/Eshgin10/Cortex">Source code</a>
+                    <a href="https://eshgin.com/">Portfolio</a>
                 </div>
             </div>
             <div class="footer-hero">CORTEX</div>
@@ -339,10 +351,26 @@
         const burger = document.querySelector('.burger-menu');
         const nav = document.querySelector('.main-nav');
         
-        burger.addEventListener('click', () => {
-            burger.classList.toggle('active');
-            nav.classList.toggle('active');
+        function setMenu(open) {
+            burger.classList.toggle('active', open);
+            burger.setAttribute('aria-expanded', String(open));
+            nav.classList.toggle('active', open);
+        }
+
+        burger.addEventListener('click', () => setMenu(!nav.classList.contains('active')));
+        nav.addEventListener('click', event => {
+            if (event.target.closest('a')) setMenu(false);
         });
+        document.addEventListener('click', event => {
+            if (!event.target.closest('.hero-header')) setMenu(false);
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && nav.classList.contains('active')) {
+                setMenu(false);
+                burger.focus();
+            }
+        });
+        matchMedia('(max-width: 768px)').addEventListener('change', () => setMenu(false));
 
         // How It Works language switcher
         const langBtns = document.querySelectorAll('.lang-btn');
@@ -357,9 +385,12 @@
         };
         
         langBtns.forEach(btn => {
+            btn.setAttribute('aria-pressed', String(btn.classList.contains('active')));
             btn.addEventListener('click', () => {
-                langBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
+                langBtns.forEach(b => {
+                    b.classList.toggle('active', b === btn);
+                    b.setAttribute('aria-pressed', String(b === btn));
+                });
                 const lang = btn.dataset.lang;
                 codeContent.innerHTML = codeSnippets[lang];
             });
@@ -374,9 +405,12 @@
         const billingInfos = document.querySelectorAll('.billing-info');
         
         toggleBtns.forEach(btn => {
+            btn.setAttribute('aria-pressed', String(btn.classList.contains('active')));
             btn.addEventListener('click', () => {
-                toggleBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
+                toggleBtns.forEach(b => {
+                    b.classList.toggle('active', b === btn);
+                    b.setAttribute('aria-pressed', String(b === btn));
+                });
                 const period = btn.dataset.period;
                 
                 prices.forEach(price => {
@@ -389,19 +423,38 @@
             });
         });
 
+        const cost = document.querySelector('#cost');
+        document.querySelectorAll('.pricing-card').forEach(card => {
+            const name = card.querySelector('.plan-name').textContent;
+            const button = card.querySelector('button');
+            button.setAttribute('aria-label', 'View cost for ' + name);
+            button.addEventListener('click', () => {
+                const yearly = document.querySelector('.toggle-btn.active').dataset.period === 'yearly';
+                const { monthly, yearly: discounted } = card.querySelector('.price').dataset;
+                cost.querySelector('h2').textContent = name + (yearly ? ' · Yearly' : ' · Monthly');
+                cost.querySelector('p').textContent = yearly
+                    ? '$' + discounted * 12 + ' per year. Save $' + (monthly - discounted) * 12 + ' compared with monthly billing.'
+                    : '$' + monthly + ' per month. That comes to $' + monthly * 12 + ' over 12 months.';
+                cost.showModal();
+            });
+        });
+
         // FAQ accordion
         const faqQuestions = document.querySelectorAll('.faq-question');
         
-        faqQuestions.forEach(question => {
+        function expand(question, open) {
+            question.setAttribute('aria-expanded', String(open));
+            question.parentElement.classList.toggle('active', open);
+            question.nextElementSibling.setAttribute('aria-hidden', String(!open));
+        }
+
+        faqQuestions.forEach((question, index) => {
+            question.nextElementSibling.id = 'answer-' + index;
+            question.setAttribute('aria-controls', question.nextElementSibling.id);
+            expand(question, false);
             question.addEventListener('click', () => {
-                const item = question.parentElement;
-                const isActive = item.classList.contains('active');
-                
-                faqQuestions.forEach(q => q.parentElement.classList.remove('active'));
-                
-                if (!isActive) {
-                    item.classList.add('active');
-                }
+                const opening = question.getAttribute('aria-expanded') === 'false';
+                faqQuestions.forEach(q => expand(q, opening && q === question));
             });
         });
 
