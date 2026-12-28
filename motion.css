@@ -39,3 +39,71 @@ h1 > span { display:block }
     html {scroll-behavior:auto}
     body:not(.moving) * {transition:none}
 }
+
+/* Only visible previews run. Without motion each illustration shows its completed state. */
+.moving .benefit-art.running canvas { animation:orbit-pan 16s ease-in-out infinite alternate }
+.moving .benefit-art.running::before {
+    content:""; position:absolute; inset:0; z-index:-1;
+    background:radial-gradient(ellipse at 50% 65%,#ff23004d,transparent 65%);
+    animation:horizon 6s ease-in-out infinite alternate;
+}
+.simple-benefit-card:nth-child(even) .benefit-art.running canvas { animation-direction:alternate-reverse }
+.moving .benefit-art.running .preview-label::before { animation:star-turn 7s ease-in-out infinite }
+@keyframes orbit-pan { from { transform:scale(1.02) } to { transform:scale(1.09) translateY(-2%) } }
+@keyframes horizon { from {opacity:.1} to {opacity:1} }
+@keyframes star-turn { 0%,72% {transform:rotate(0)} 100% {transform:rotate(180deg)} }
+
+.benefit-art span:nth-child(2) { --step:.65s }
+.benefit-art span:nth-child(3) { --step:1.3s }
+.moving .benefit-art.running .steps span::before {
+    animation:check-in 6s var(--step,0s) ease-in-out infinite both;
+}
+@keyframes check-in {
+    0%,91%,100% { opacity:0; transform:scale(.3) rotate(-35deg) }
+    9% { opacity:1; transform:scale(1.35) }
+    15%,82% { opacity:1; transform:scale(1) }
+}
+.moving .benefit-art.running .cost-compare i {
+    transform-origin:left; animation:measure 7s ease-in-out infinite;
+}
+.moving .benefit-art.running .cost-compare i:last-child { animation-delay:.4s; animation-fill-mode:backwards }
+@keyframes measure { 0%,100% {transform:scaleX(.04)} 23%,85% {transform:scaleX(1)} }
+.moving .benefit-art.running .scale-chart svg { animation:plot 7.6s ease-in-out infinite }
+@keyframes plot {
+    0%,100% { clip-path:inset(-5% 98% -5% -5%) }
+    42%,89% { clip-path:inset(-5%) }
+}
+.moving .benefit-art.running .permissions span:not(:last-child)::after {
+    background:radial-gradient(circle,#fff 48%,transparent 52%) no-repeat,#da0000;
+    background-size:1.15em 100%;
+    animation:authorize 6.5s var(--step,0s) ease-in-out infinite both;
+}
+@keyframes authorize {
+    0%,7%,97%,100% {background-position:left center; background-color:#444}
+    13%,90% {background-position:right center; background-color:#da0000}
+}
+.moving .benefit-art.running .messages span { animation:reply 8s ease-out infinite }
+.moving .benefit-art.running .messages span:last-child { animation-name:answer }
+@keyframes reply {
+    0%,100% { opacity:0; transform:translateY(7px) }
+    9%,93% { opacity:1; transform:translateY(0) }
+}
+@keyframes answer {
+    0%,23%,100% { opacity:0; transform:translateY(9px) }
+    33%,93% { opacity:1; transform:translateY(0) }
+}
+.moving .benefit-art.running .connections span {
+    animation:link-active 6s var(--step,0s) ease-in-out infinite;
+}
+.moving .benefit-art.running .connections span:nth-child(2) { --step:2s }
+.moving .benefit-art.running .connections span:nth-child(3) { --step:4s }
+.moving .benefit-art.running .connections span::after { animation:link-pulse 6s var(--step,0s) ease-out infinite }
+@keyframes link-active {
+    0%,34%,100% { border-color:#ffffff24; background:transparent }
+    7%,27% { border-color:#ff0000aa; background:#ff000024 }
+}
+@keyframes link-pulse {
+    0%,34%,100% { opacity:.5; box-shadow:0 0 0 0 transparent }
+    8% { opacity:1; box-shadow:0 0 0 1px #ff000077 }
+    25% { opacity:1; box-shadow:0 0 0 7px transparent }
+}
