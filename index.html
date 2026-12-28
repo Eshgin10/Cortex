@@ -3,18 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cortex</title>
+    <title>Cortex — AI agents for e-commerce</title>
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
     <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.6.0/uicons-thin-straight/css/uicons-thin-straight.css'>
     <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.6.0/uicons-thin-rounded/css/uicons-thin-rounded.css'>
-    <link rel="stylesheet" href="style.css?v=2">
-    <!-- Updated: Use Cases section removed -->
+    <link rel="stylesheet" href="cortex.css">
+    <script defer src="terrain.js"></script>
 </head>
 <body>
     <section class="hero-section" id="hero">
         <div class="hero-container">
             <header class="hero-header">
-                <div class="brand">Cortex</div>
+                <a class="brand" href="#hero"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M92 24 53 2 9 27v46l44 25 39-22-17-10-22 13-27-15V36l27-15 22 13ZM74 39 53 27 32 39v22l21 12 21-12-12-7-9 5-8-4V45l8-4 9 5Z" fill-rule="evenodd"/></svg>Cortex</a>
                 <button class="burger-menu" aria-expanded="false" aria-controls="navigation" aria-label="Toggle menu">
                     <span></span>
                     <span></span>
@@ -22,81 +22,108 @@
                 </button>
                 <nav class="main-nav" id="navigation">
                     <a href="#benefits">Features</a>
-                    <a href="#how-it-works">How It Works</a>
+                    <a href="#how-it-works">How it works</a>
                     <a href="#why-choose">Benefits</a>
                     <a href="#pricing">Pricing</a>
-                    <a href="#faq" class="button button-primary">FAQ</a>
+                    <a href="#faq" class="button button-primary">FAQ ↗</a>
                 </nav>
                 <div class="header-cta">
-                    <a class="button button-primary" href="#faq">FAQ</a>
+                    <a class="button button-primary" href="#faq">FAQ ↗</a>
                 </div>
             </header>
 
             <main class="hero-main">
-                <h1 class="hero-title">Build Custom <span class="framed-word"><span>Agents</span></span> For Your E-Commerce Store</h1>
-                <p class="hero-subtitle">Empower your e-commerce store with intelligent AI agents that automate tasks, enhance customer experience, and drive sales.</p>
-                <div class="hero-actions">
-                    <a class="button button-primary" href="#pricing">Get started</a>
-                    <a class="button button-secondary" href="#how-it-works">View code</a>
+                <div class="intro">
+                    <div class="tag">E-commerce automation</div>
+                    <h1>AI agents for<br>your store<em>.</em></h1>
+                    <p>Build agents that answer product questions, track orders, and guide shoppers through checkout.</p>
+                    <div class="hero-actions">
+                        <a class="button button-primary" href="#pricing">Get started <span>↗</span></a>
+                        <a class="button button-secondary" href="#how-it-works">View code <span>&lt;/&gt;</span></a>
+                    </div>
                 </div>
+                <div class="scene" aria-hidden="true"><canvas id="terrain"></canvas>
+<svg viewBox="0 0 100 100" class="monogram"><defs>
+<linearGradient id="glass" x2="0.7" y2="1"><stop stop-color="#ffcebe" stop-opacity=".42"/><stop offset=".45" stop-color="#450000" stop-opacity=".22"/><stop offset=".82" stop-color="#ff3024" stop-opacity=".35"/><stop offset="1" stop-color="#ffb797"/></linearGradient>
+</defs><path d="M92 24 53 2 9 27v46l44 25 39-22-17-10-22 13-27-15V36l27-15 22 13ZM74 39 53 27 32 39v22l21 12 21-12-12-7-9 5-8-4V45l8-4 9 5Z" fill-rule="evenodd"/></svg><span class="coord">01 / CX</span><span class="cross">+</span></div>
             </main>
-        </div>
-    </section>
-
-    <section class="benefits-section" id="benefits">
-        <div class="benefits-container">
-            <h2 class="benefits-title">Features</h2>
-            <div class="benefits-grid">
-                <div class="benefit-item">
-                    <div class="benefit-content">
-                        <h3 class="benefit-title">Ready Code</h3>
-                        <p class="benefit-desc">Deploy pre-built AI agents instantly or customize them to fit your specific needs.</p>
-                    </div>
-                    <img src="ReadyCode.png" alt="Ready Code" class="benefit-image">
-                </div>
-                <div class="benefit-item">
-                    <div class="benefit-content">
-                        <h3 class="benefit-title">Smart Automation</h3>
-                        <p class="benefit-desc">Automate customer support, inventory management, and sales workflows effortlessly.</p>
-                    </div>
-                    <img src="SmartAutomation.png" alt="Smart Automation" class="benefit-image">
-                </div>
-                <div class="benefit-item">
-                    <div class="benefit-content">
-                        <h3 class="benefit-title">Seamless Integration</h3>
-                        <p class="benefit-desc">Connect with Shopify, WooCommerce, and major e-commerce platforms instantly.</p>
-                    </div>
-                    <img src="integrations.png" alt="Seamless Integration" class="benefit-image">
-                </div>
-                <div class="benefit-item">
-                    <div class="benefit-content">
-                        <h3 class="benefit-title">Real-Time Analytics</h3>
-                        <p class="benefit-desc">Track agent performance and optimize your store operations with actionable insights.</p>
-                    </div>
-                    <img src="Analytics.png" alt="Real-Time Analytics" class="benefit-image">
-                </div>
+            <div class="platforms">
+                <small>Integrates with</small>
+                <strong><svg viewBox="0 0 32 32"><path d="M4 9 23 5l5 3 3 22-29-2Z"/><path d="M9 10Q12-7 19 8M14 9Q17-5 23 8" stroke="currentColor" fill="none" stroke-width="2"/><text x="8" y="25" fill="black" font-size="17">S</text></svg><i>shopify</i></strong>
+                <strong><u>woo</u>Commerce</strong>
+                <strong><svg viewBox="0 0 32 32"><path d="M2 25V8L16 0l14 8v17l-5-3V11l-9-5-9 5v11Zm8-12 4-2v14l2 1 2-1V11l4 2v15l-6 4-6-4Z"/></svg>Magento</strong>
+                <strong><svg viewBox="0 0 32 32"><path d="M1 30 30 1v29Z"/><text x="17" y="27" fill="black" font-size="13">B</text></svg>BigCommerce</strong>
             </div>
         </div>
     </section>
 
+    <section class="benefits-section" id="benefits">
+        <div class="tag">Features</div>
+        <h2>From code to checkout<em>.</em></h2>
+        <article class="feature">
+            <div class="copy">
+                <small>01 &nbsp; / &nbsp; Agent templates</small>
+                <h3>Start with a code template</h3>
+                <p>Pick a template and customize the tools your agent can use. Explore the same support workflow in five languages.</p>
+            </div>
+            <div class="visual" aria-hidden="true">
+                <canvas class="crop"></canvas>
+                <div class="widget"><b>support.py</b><code><em>from</em> cortex <em>import</em> Agent<br><br>agent = Agent("Support")<br>agent.<em>deploy</em>()</code></div>
+            </div>
+        </article>
+        <article class="feature">
+            <div class="copy">
+                <small>02 &nbsp; / &nbsp; Automation</small>
+                <h3>Put order updates on autopilot</h3>
+                <p>When a customer asks about a delivery, your agent checks the order, finds the latest tracking event, and replies in the same conversation.</p>
+            </div>
+            <div class="visual" aria-hidden="true">
+                <canvas class="crop"></canvas>
+                <div class="widget"><b>Order #1084</b><span>✓ &nbsp; Order located</span><span>✓ &nbsp; Tracking updated</span><span>✓ &nbsp; Customer notified</span></div>
+            </div>
+        </article>
+        <article class="feature">
+            <div class="copy">
+                <small>03 &nbsp; / &nbsp; Integrations</small>
+                <h3>Connect your storefront</h3>
+                <p>Connect your catalog and orders from Shopify, WooCommerce, or Magento. Use the REST API for a custom store.</p>
+            </div>
+            <div class="visual" aria-hidden="true">
+                <canvas class="crop"></canvas>
+                <div class="widget"><b>Connected stores</b><span>Shopify <em>●</em></span><span>WooCommerce <em>●</em></span><span>Magento <em>●</em></span></div>
+            </div>
+        </article>
+        <article class="feature">
+            <div class="copy">
+                <small>04 &nbsp; / &nbsp; Analytics</small>
+                <h3>See how agents perform</h3>
+                <p>Track request volume and response times to spot busy hours and find conversations that need a closer look.</p>
+            </div>
+            <div class="visual" aria-hidden="true">
+                <canvas class="crop"></canvas>
+                <div class="widget"><b>Requests · 24h</b><strong>1,284</strong><div class="bars"><i style="height:22%"></i><i style="height:33%"></i><i style="height:24%"></i><i style="height:45%"></i><i style="height:38%"></i><i style="height:27%"></i><i style="height:42%"></i><i style="height:46%"></i><i style="height:74%"></i><i style="height:55%"></i><i style="height:43%"></i><i style="height:59%"></i><i style="height:80%"></i><i style="height:62%"></i><i style="height:69%"></i><i style="height:57%"></i><i style="height:88%"></i><i style="height:100%"></i><i style="height:79%"></i><i style="height:71%"></i><i style="height:90%"></i><i style="height:88%"></i><i style="height:69%"></i><i style="height:82%"></i></div></div>
+            </div>
+        </article>
+    </section>
+
     <section class="how-it-works-section" id="how-it-works">
         <div class="how-it-works-container">
-            <h2 class="how-it-works-title">How It Works</h2>
+            <div class="tag">How it works</div><h2>Explore the code<em>.</em></h2>
             <div class="language-selector">
                 <button class="lang-btn active" data-lang="python">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python">
+                    Python
                 </button>
                 <button class="lang-btn" data-lang="javascript">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript">
+                    JavaScript
                 </button>
                 <button class="lang-btn" data-lang="java">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java">
+                    Java
                 </button>
                 <button class="lang-btn" data-lang="cpp">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++">
+                    C++
                 </button>
                 <button class="lang-btn" data-lang="ruby">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ruby/ruby-original.svg" alt="Ruby">
+                    Ruby
                 </button>
             </div>
             <div class="code-display">
@@ -107,7 +134,7 @@
 
     <section class="simple-benefits-section" id="why-choose">
         <div class="simple-benefits-container">
-            <h2 class="simple-benefits-title">Why Choose Cortex?</h2>
+            <h2 class="simple-benefits-title">Why choose Cortex?</h2>
             <div class="simple-benefits-grid">
                 <div class="simple-benefit-card">
                     <i class="fi fi-ts-hyperloop simple-benefit-icon"></i>
@@ -145,7 +172,7 @@
 
     <section class="blog-section" id="blog">
         <div class="blog-container">
-            <h2 class="blog-title">Latest Insights</h2>
+            <h2 class="blog-title">Latest insights</h2>
             <div class="blog-grid">
                 <article class="blog-card">
                     <div class="blog-content">
@@ -251,7 +278,7 @@
 
     <section class="faq-section" id="faq">
         <div class="faq-container">
-            <h2 class="faq-title">Frequently Asked Questions</h2>
+            <h2 class="faq-title">Frequently asked questions</h2>
             <div class="faq-list">
                 <div class="faq-item">
                     <button class="faq-question">
@@ -303,9 +330,9 @@
     </section>
 
     <section class="cta-section">
-        <div class="cta-container">
-            <h2 class="cta-title">Transform Your E-Commerce Store!</h2>
-            <p class="cta-subtitle">Join thousands of businesses using AI agents to automate and scale</p>
+        <canvas class="crop" aria-hidden="true"></canvas><div class="cta-container">
+            <h2 class="cta-title">Build your first agent<em>.</em></h2>
+            <p class="cta-subtitle">Explore the code or find a plan for your store.</p>
             <div class="cta-actions">
                 <a class="button button-primary" href="#pricing">Compare plans</a>
                 <a class="button button-secondary" href="#how-it-works">View code</a>
@@ -323,7 +350,7 @@
         <div class="footer-container">
             <div class="footer-grid">
                 <div class="footer-col">
-                    <div class="footer-brand">Cortex</div>
+                    <div class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M92 24 53 2 9 27v46l44 25 39-22-17-10-22 13-27-15V36l27-15 22 13ZM74 39 53 27 32 39v22l21 12 21-12-12-7-9 5-8-4V45l8-4 9 5Z" fill-rule="evenodd"/></svg>Cortex</div>
                     <p class="footer-desc">Build custom AI agents for your e-commerce store</p>
                 </div>
                 <div class="footer-col">
@@ -336,7 +363,7 @@
                 <div class="footer-col">
                     <h4 class="footer-heading">Resources</h4>
                     <a href="#blog">Blog</a>
-                    <a href="#faq">FAQ</a>
+                    <a href="#faq">FAQ ↗</a>
                 </div>
                 <div class="footer-col">
                     <h4 class="footer-heading">Project</h4>
