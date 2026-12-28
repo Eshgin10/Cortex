@@ -3,12 +3,12 @@ h1 > span { display:block }
 .monogram { position:relative; overflow:visible; pointer-events:none }
 .motion-control {
     position:absolute; bottom:14px; right:18px; width:40px; height:40px;
-    background:#100809aa; border:1px solid #ffddd662; color:white;
+    background:#100809aa; border:1px solid #ffffff62; color:white;
 }
 .motion-control::before { content:""; display:block; margin:auto; width:4px; height:12px; border-inline:3px solid }
 .motion-control.play::before { width:0; height:0; border:7px solid transparent; border-left:10px solid; transform:translateX(5px) }
-.motion-control:hover { background:#981710 }
-.monogram .trace { stroke:#fff1d3; stroke-width:1; fill:none; stroke-linecap:round; stroke-dasharray:0.09 0.91; opacity:0 }
+.motion-control:hover { background:#990000 }
+.monogram .trace { stroke:#fff; stroke-width:1; fill:none; stroke-linecap:round; stroke-dasharray:0.09 0.91; opacity:0 }
 .monogram path { transform-origin:50% 50% }
 .moving .scene.running .trace { animation:trace 5s linear infinite }
 .moving .scene.running .trace.inner { animation-direction:reverse; animation-duration:3.8s }
@@ -23,7 +23,7 @@ h1 > span { display:block }
 .moving .button { position:relative; overflow:hidden }
 .moving .button:after {
     content:""; position:absolute; inset:0; pointer-events:none;
-    background:linear-gradient(110deg, transparent 30%, #fff3, transparent 70%);
+    background:linear-gradient(110deg, transparent 30%, #0002, transparent 70%);
     transform:translateX(-110%);
 }
 .moving .button:hover:after,.moving .button:focus-visible:after { animation:sheen .65s ease-out }
