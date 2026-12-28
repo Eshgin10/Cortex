@@ -15,8 +15,6 @@ h1 > span { display:block }
 .moving .scene.running #terrain { animation:drift 20s ease-in-out infinite alternate }
 .moving .intro .tag:before { animation:signal 2.5s ease-in-out infinite }
 .moving .visual.running .crop { animation:drift 12s ease-in-out infinite alternate }
-.moving .visual.running .widget { transition:translate .5s ease }
-.moving .visual.running:hover .widget { translate:0 -6px }
 .moving .visual.running .bars i { transform-origin:bottom; animation:volume 3s var(--lag) ease-in-out infinite }
 .moving .visual.running code:after { content:""; display:inline-block; background:var(--red); width:7px; height:1em; vertical-align:middle; animation:signal 1.3s infinite }
 .moving .visual.running span em { animation:signal 2.6s var(--lag) infinite }
@@ -31,10 +29,6 @@ h1 > span { display:block }
 .moving .button-primary:hover span { transform:translate(3px,-3px) }
 .moving .main-nav a:not(.button) { background:linear-gradient(var(--red),var(--red)) left bottom / 0 1px no-repeat; transition:background-size .3s }
 .moving .main-nav a:hover { background-size:100% 1px }
-.moving .simple-benefit-card { transition:background .35s }
-.moving .simple-benefit-card:hover { background:#1e0e0e }
-.moving .simple-benefit-icon { display:inline-block; transition:transform .4s }
-.moving .simple-benefit-card:hover i { transform:translateY(-5px) rotate(-6deg) }
 .moving .faq-icon { transition:transform .25s }
 @keyframes trace { 0% {stroke-dashoffset:1;opacity:0} 10%,87% {opacity:1} 100% {stroke-dashoffset:0;opacity:0} }
 @keyframes drift { from {scale:1.01} to {scale:1.1} }
