@@ -8,7 +8,9 @@
     <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.6.0/uicons-thin-straight/css/uicons-thin-straight.css'>
     <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.6.0/uicons-thin-rounded/css/uicons-thin-rounded.css'>
     <link rel="stylesheet" href="cortex.css">
+    <link rel="stylesheet" href="motion.css">
     <script defer src="terrain.js"></script>
+    <script defer src="motion.js"></script>
 </head>
 <body>
     <section class="hero-section" id="hero">
@@ -35,17 +37,18 @@
             <main class="hero-main">
                 <div class="intro">
                     <div class="tag">E-commerce automation</div>
-                    <h1>AI agents for<br>your store<em>.</em></h1>
+                    <h1><span>AI agents for</span> <span>your store<em>.</em></span></h1>
                     <p>Build agents that answer product questions, track orders, and guide shoppers through checkout.</p>
                     <div class="hero-actions">
                         <a class="button button-primary" href="#pricing">Get started <span>↗</span></a>
                         <a class="button button-secondary" href="#how-it-works">View code <span>&lt;/&gt;</span></a>
                     </div>
                 </div>
-                <div class="scene" aria-hidden="true"><canvas id="terrain"></canvas>
-<svg viewBox="0 0 100 100" class="monogram"><defs>
+                <div class="scene"><canvas id="terrain" aria-hidden="true"></canvas>
+<canvas id="field" aria-hidden="true"></canvas>
+<svg viewBox="0 0 100 100" class="monogram" aria-hidden="true"><defs>
 <linearGradient id="glass" x2="0.7" y2="1"><stop stop-color="#ffcebe" stop-opacity=".42"/><stop offset=".45" stop-color="#450000" stop-opacity=".22"/><stop offset=".82" stop-color="#ff3024" stop-opacity=".35"/><stop offset="1" stop-color="#ffb797"/></linearGradient>
-</defs><path d="M92 24 53 2 9 27v46l44 25 39-22-17-10-22 13-27-15V36l27-15 22 13ZM74 39 53 27 32 39v22l21 12 21-12-12-7-9 5-8-4V45l8-4 9 5Z" fill-rule="evenodd"/></svg><span class="coord">01 / CX</span><span class="cross">+</span></div>
+</defs><path d="M92 24 53 2 9 27v46l44 25 39-22-17-10-22 13-27-15V36l27-15 22 13ZM74 39 53 27 32 39v22l21 12 21-12-12-7-9 5-8-4V45l8-4 9 5Z" fill-rule="evenodd"/></svg><span class="coord">01 / CX</span><button hidden class="motion-control" aria-label="Pause animations" title="Pause animations"></button></div>
             </main>
             <div class="platforms">
                 <small>Integrates with</small>
@@ -485,19 +488,6 @@
             });
         });
 
-        // Footer animation
-        const footerHero = document.querySelector('.footer-hero');
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, { threshold: 0.3 });
-        
-        if (footerHero) {
-            observer.observe(footerHero);
-        }
     </script>
 </body>
 </html>
