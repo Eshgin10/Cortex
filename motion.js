@@ -5,11 +5,9 @@
     const field = document.querySelector('#field');
     const ctx = field.getContext('2d');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    const desktop = matchMedia('(hover:hover) and (pointer:fine)');
     const active = new Set();
     const seen = new WeakSet();
     let enabled = false, frame = 0, last = 0, time = 0;
-    let x = 0, y = 0, targetX = 0, targetY = 0;
     const ease = 'cubic-bezier(.16,1,.3,1)';
 
     function animate(el, frames, duration, delay = 0) {
@@ -45,22 +43,12 @@
         ctx.setTransform(field.width/600, 0, 0, field.height/600, 0, 0);
     }
     new ResizeObserver(sizeField).observe(scene);
-    scene.addEventListener('pointermove', event => {
-        if (!enabled || !desktop.matches) return;
-        const bounds = scene.getBoundingClientRect();
-        targetX = (event.clientX - bounds.left) / bounds.width - .5;
-        targetY = (event.clientY - bounds.top) / bounds.height - .5;
-    });
-    scene.addEventListener('pointerleave', () => {targetX = targetY = 0});
     function render(now) {
         frame = requestAnimationFrame(render);
         if (now - last < 1000/32) return;
         time += Math.min(60, now-last)/1000;
         last = now;
-        x += (targetX-x)*.12;
-        y += (targetY-y)*.12;
-        logo.style.transform = 'perspective(700px) translate(' + (x*30) + 'px,' +
-            (y*26 + 5*Math.sin(time*1.25)) + 'px) rotateY(' + x*32 + 'deg) rotateX(' + -y*32 + 'deg)';
+        logo.style.transform = 'translateY(' + 5*Math.sin(time*1.25) + 'px)';
         ctx.clearRect(0,0,600,600);
         ctx.lineWidth = .85;
         for (let row=0; row<26; row++) {
@@ -70,9 +58,9 @@
             ctx.strokeStyle = accent;
             ctx.beginPath();
             for (let u=-4; u<=604; u+=4) {
-                const v = (u-300)/300 - x*.18;
+                const v = (u-300)/300;
                 const wave = 18*Math.sin(v*5 + phase) + 10*Math.cos(8*v-phase*1.4);
-                const height = 472 + depth*164 - 108*v*v + wave + y*18;
+                const height = 472 + depth*164 - 108*v*v + wave;
                 ctx.lineTo(u,height);
             }
             ctx.stroke();
@@ -81,7 +69,7 @@
         for(const [a,b,c] of sparks) {
             const life = (b+time*(.035+c*.055))%1;
             ctx.globalAlpha = Math.sin(life*Math.PI)*(.25+.7*c);
-            ctx.fillRect(a*600 + 14*Math.sin(time*.7+b*30)+x*35*c, (1-life)*600, 1+c, 1+2*c);
+            ctx.fillRect(a*600 + 14*Math.sin(time*.7+b*30), (1-life)*600, 1+c, 1+2*c);
         }
         ctx.globalAlpha = 1;
     }
@@ -146,7 +134,6 @@
             active.forEach(animation => animation.cancel());
             ctx.clearRect(0,0,600,600);
             logo.style.transform = '';
-            x = y = targetX = targetY = 0;
         }
         schedule();
     }
