@@ -107,11 +107,11 @@
     const observer = new IntersectionObserver(entries => {
         for (const {target, isIntersecting} of entries) {
             target.classList.toggle('running',isIntersecting);
-            if (isIntersecting) enter(target);
+            if (isIntersecting && !target.matches('.benefit-art')) enter(target);
             if (target === scene) schedule();
         }
     }, {threshold:0});
-    document.querySelectorAll('.scene,.intro,.visual,.copy,section h2,.footer-hero').forEach(el=>observer.observe(el));
+    document.querySelectorAll('.scene,.intro,.visual,.copy,section h2,.footer-hero,.benefit-art').forEach(el=>observer.observe(el));
     document.querySelectorAll('.bars i,.widget span em').forEach((el,i) =>
         el.style.setProperty('--lag', -(i*.37%3)+'s'));
     document.querySelectorAll('.lang-btn,.toggle-btn,.faq-question').forEach(btn =>
