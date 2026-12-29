@@ -1,12 +1,5 @@
 @keyframes current-flow { from {stroke-dashoffset:.15} to {stroke-dashoffset:-.85} }
-.moving .scene.running .pulse {animation:current-flow 3.8s linear infinite}
-.motion-control {
-    position:absolute; bottom:14px; right:18px; width:40px; height:40px;
-    background:#100809aa; border:1px solid #ffffff62; color:white;
-}
-.motion-control::before { content:""; display:block; margin:auto; width:4px; height:12px; border-inline:3px solid }
-.motion-control.play::before { width:0; height:0; border:7px solid transparent; border-left:10px solid; transform:translateX(5px) }
-.motion-control:hover { background:#990000 }
+.moving .scene .pulse {animation:current-flow 3.8s linear infinite}
 .moving .intro .tag:before { animation:signal 2.5s ease-in-out infinite }
 .moving .visual.running .crop { animation:drift 12s ease-in-out infinite alternate }
 .moving .visual.running .bars i { transform-origin:bottom; animation:volume 3s var(--lag) ease-in-out infinite }
