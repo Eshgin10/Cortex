@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cortex — AI agents for e-commerce</title>
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="cortex.css?v=unified1">
-    <link rel="stylesheet" href="motion.css?v=network1">
+    <link rel="stylesheet" href="cortex.css?v=relay1">
+    <link rel="stylesheet" href="motion.css?v=relay1">
     <script defer src="terrain.js"></script>
     <script defer src="benefit-art.js?v=grain1"></script>
-    <script defer src="motion.js?v=network1"></script>
+    <script defer src="motion.js?v=relay1"></script>
 </head>
 <body>
     <section class="hero-section" id="hero">
@@ -26,10 +26,10 @@
                     <a href="#how-it-works">How it works</a>
                     <a href="#why-choose">Benefits</a>
                     <a href="#pricing">Pricing</a>
-                    <a href="#faq" class="button button-primary">FAQ ↗</a>
+                    <a href="#faq" class="button button-primary">FAQ <svg class="action-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
                 </nav>
                 <div class="header-cta">
-                    <a class="button button-primary" href="#faq">FAQ ↗</a>
+                    <a class="button button-primary" href="#faq">FAQ <svg class="action-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
                 </div>
             </header>
 
@@ -39,8 +39,8 @@
                     <h1>Build AI <span class="agent-box">agents</span> for your store<em>.</em></h1>
                     <p>Build agents that answer product questions, track orders, and guide shoppers through checkout.</p>
                     <div class="hero-actions">
-                        <a class="button button-primary" href="#pricing">Get started <span>↗</span></a>
-                        <a class="button button-secondary" href="#how-it-works">View code <span>&lt;/&gt;</span></a>
+                        <a class="button button-primary" href="#pricing">Get started <span><svg class="action-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></a>
+                        <a class="button button-secondary" href="#how-it-works">View code <span><svg class="action-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg></span></a>
                     </div>
                 </div>
                 <div class="scene">
@@ -48,25 +48,24 @@
                     <div class="network" aria-hidden="true">
                         <svg class="routes"></svg>
                         <div class="tool-node" data-tool="Store">
-                            <svg viewBox="0 0 24 24"><path d="M3 9l2-6h14l2 6a3 3 0 0 1-6 0 3 3 0 1 1-6 0 3 3 0 0 1-6 0ZM5 12v9h14v-9M10 21v-6h4v6"/></svg><b>+</b>
+                            <svg viewBox="0 0 24 24"><path d="M3 9l2-6h14l2 6a3 3 0 0 1-6 0 3 3 0 1 1-6 0 3 3 0 0 1-6 0ZM5 12v9h14v-9M10 21v-6h4v6"/></svg><b><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg></b>
                         </div>
                         <div class="tool-node" data-tool="Email">
                             <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
                         </div>
                         <div class="tool-node" data-tool="Inventory">
-                            <svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5v4"/></svg><b>✓</b>
+                            <svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5v4"/></svg><b><svg viewBox="0 0 24 24"><path d="M12 2 3 6v6q1 7 9 10 8-3 9-10V6ZM8 12l3 3 5-6"/></svg></b>
                         </div>
                         <div class="tool-node" data-tool="Messages">
-                            <svg viewBox="0 0 24 24"><path d="M21 11a9 8 0 0 1-9 8 11 11 0 0 1-4-.7L3 21l1.3-5.8A9 8 0 1 1 21 11Z"/><path d="M8 11h.2m3.7 0h.2m3.7 0h.2" stroke-width="2.6"/></svg><b>···</b>
+                            <svg viewBox="0 0 24 24"><path d="M21 11a9 8 0 0 1-9 8 11 11 0 0 1-4-.7L3 21l1.3-5.8A9 8 0 1 1 21 11Z"/><path d="M8 11h.2m3.7 0h.2m3.7 0h.2" stroke-width="2.6"/></svg><b><svg viewBox="0 0 24 24"><path d="M10 3Q11 12 19 13 11 14 10 22 9 14 1 13 9 12 10 3Z" fill="white"/><path d="M19 2v6m-3-3h6"/></svg></b>
                         </div>
                         <div class="tool-node" data-tool="Payments">
                             <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 15h4"/></svg>
                         </div>
                         <div class="tool-node" data-tool="Analytics">
-                            <svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 16l5-6 3 2 6-8m-5 0h5v5"/></svg><b>↗</b>
+                            <svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 16l5-6 3 2 6-8m-5 0h5v5"/></svg><b><svg viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-13h-7Z" fill="white"/></svg></b>
                         </div>
                     </div>
-                    <button hidden class="motion-control" aria-label="Pause animations" title="Pause animations"></button>
                 </div>
             </main>
             <div class="platforms">
@@ -246,12 +245,21 @@
                                 <stop stop-color="#371717"/><stop offset=".48" stop-color="#131315"/><stop offset="1" stop-color="#050505"/>
                             </linearGradient>
                         </defs>
-                        <g transform="rotate(-12 210 120)" stroke="red" stroke-width="2">
-                            <path d="M159 75V59a36 36 0 0 1 72 0v16" fill="none" stroke="#fff" stroke-width="5"/>
-                            <path d="M143 66h123l21 131H129Z" fill="url(#ink)"/>
-                            <path d="M266 66l20 12 23 107-22 12Z" fill="#391010"/>
-                            <path d="M174 87V64a34 34 0 0 1 68 0v23" stroke="#fff" stroke-width="5" fill="none"/>
-                            <path d="M232 124l-24-14-26 15v31l26 15 24-14-10-6-14 8-16-9v-19l16-9 14 8Z" fill="red"/>
+                        <g transform="translate(210 118) rotate(-10)" stroke-linejoin="round" stroke-linecap="round">
+                            <g id="traces" fill="none" stroke="#dc1008" stroke-width="1.5">
+                                <path d="M-56-34h-27l-32-32h-41M-56-17h-57l-14-14h-62M-56 0h-118M-56 17h-35l-32 32h-55M-56 34h-22l-40 40h-21"/>
+                                <g fill="#f00"><circle cx="-156" cy="-66" r="3"/><circle cx="-174" r="3"/><circle cx="-139" cy="74" r="3"/></g>
+                            </g>
+                            <use href="#traces" transform="rotate(180)"/>
+                            <g id="contacts" stroke="#ff2412" stroke-width="5">
+                                <path d="M-42-67v-15m14 15v-15m14 15v-15M0-67v-15m14 15v-15m14 15v-15m14 15v-15"/>
+                            </g>
+                            <use href="#contacts" transform="rotate(90)"/><use href="#contacts" transform="rotate(180)"/><use href="#contacts" transform="rotate(270)"/>
+                            <rect x="-68" y="-68" width="136" height="136" rx="14" fill="#100707" stroke="red" stroke-width="2"/>
+                            <rect x="-56" y="-56" width="112" height="112" rx="9" fill="url(#ink)" stroke="#783531"/>
+                            <path d="M-35-24h10l10 44h40M-21-10h48l-6 20h-37" fill="none" stroke="white" stroke-width="4"/>
+                            <circle cx="-11" cy="30" r="4" fill="white"/><circle cx="19" cy="30" r="4" fill="white"/>
+                            <path d="M15-44Q16-27 33-26 16-25 15-8 14-25-3-26 14-27 15-44" fill="red"/>
                         </g>
                     </svg>
                     </div>
@@ -481,7 +489,7 @@
                 <div class="footer-col">
                     <h4 class="footer-heading">Resources</h4>
                     <a href="#blog">Blog</a>
-                    <a href="#faq">FAQ ↗</a>
+                    <a href="#faq">FAQ <svg class="action-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
                 </div>
                 <div class="footer-col">
                     <h4 class="footer-heading">Project</h4>
