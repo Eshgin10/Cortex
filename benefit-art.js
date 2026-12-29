@@ -1,4 +1,4 @@
-// Reuse the hero's rendered terrain with a different camera crop for each benefit.
+// Reuse the hero's rendered terrain with a different camera crop for each panel.
 (() => {
     const terrain = document.querySelector('#terrain');
     const crops = [
@@ -8,7 +8,8 @@
     function paint(canvas, index) {
         const ctx = canvas.getContext('2d');
         if (!ctx) return;
-        const w = canvas.width = 720, h = canvas.height = 648;
+        const article = canvas.closest('.insight-image');
+        const w = canvas.width = 720, h = canvas.height = article ? 405 : 648;
         ctx.fillStyle = '#09090a';
         ctx.fillRect(0,0,w,h);
         ctx.save();
@@ -16,7 +17,7 @@
             ctx.translate(w,0);
             ctx.scale(-1,1);
         }
-        ctx.globalAlpha = .68;
+        ctx.globalAlpha = .56;
         ctx.drawImage(terrain, ...crops[index], 0,0,w,h);
         ctx.restore();
 
@@ -33,11 +34,16 @@
             ctx.fillStyle = 'white';
             ctx.fillRect(x-1,y-1,2,2);
         }
-        // Keep the grid aligned across the six panels.
+        // Keep the grid aligned across both sections.
         ctx.fillStyle = '#ffffff10';
         for(let x=0;x<w;x+=72) ctx.fillRect(x,0,1,h);
         for(let y=0;y<h;y+=72) ctx.fillRect(0,y,w,1);
         ctx.globalCompositeOperation = 'screen';
+        ctx.save();
+        if (article && index === 4) {
+            ctx.translate(0, 100);
+            ctx.scale(1,1.15);
+        }
         switch(index) {
             case 0: // Deployment trails
                 for(let i=0;i<42;i++){
@@ -95,20 +101,34 @@
                 }
                 break;
         }
+        ctx.restore();
         ctx.globalCompositeOperation='source-over';
         const shade=ctx.createLinearGradient(0,0,0,h);
         shade.addColorStop(0,'#08060822');
         shade.addColorStop(.6,'#09060715');
-        shade.addColorStop(1,'#09090aee');
+        shade.addColorStop(1,article ? '#09090a88' : '#09090aee');
         ctx.fillStyle=shade;
         ctx.fillRect(0,0,w,h);
     }
-    const panels = [...document.querySelectorAll('.benefit-art canvas')];
+    // A small fixed grain tile keeps texture stable while the background pans.
+    const tile = document.createElement('canvas');
+    tile.width = tile.height = 192;
+    const grain = tile.getContext('2d');
+    const pixels = grain.createImageData(192,192);
+    for(let i=0;i<pixels.data.length;i+=4) {
+        const value = Math.random() ** 3 * 182;
+        pixels.data[i] = pixels.data[i+1] = pixels.data[i+2] = value;
+        pixels.data[i+3] = 44;
+    }
+    grain.putImageData(pixels,0,0);
+    document.documentElement.style.setProperty('--grain', 'url(' + tile.toDataURL() + ')');
+
+    const panels = [...document.querySelectorAll('.benefit-art canvas, .insight-image canvas')];
     const observer = new IntersectionObserver(entries => {
         for(const entry of entries) {
             if (!entry.isIntersecting) continue;
             observer.unobserve(entry.target);
-            paint(entry.target,panels.indexOf(entry.target));
+            paint(entry.target, Number(entry.target.dataset.pattern ?? panels.indexOf(entry.target)));
         }
     }, {rootMargin:'500px'});
     panels.forEach(canvas=>observer.observe(canvas));
