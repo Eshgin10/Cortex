@@ -30,7 +30,7 @@
         const extent = Math.floor(cx/unit - 1.25);
         const outer = Math.min(15,extent);
         const inner = mobile ? outer : outer - (bounds.width < 1100 ? 2 : 3);
-        const reach = mobile ? 5 : 4;
+        const reach = 5;
         network.style.setProperty('--cx', cx+'px');
         network.style.setProperty('--cy', cy+'px');
         routes.replaceChildren();
@@ -55,7 +55,6 @@
         nodes.forEach((node,i)=>{
             const dir = i<3 ? -1 : 1;
             const row = i%3-1;
-            if (mobile && !row) return;
             const x = cx + dir*(row ? inner : outer)*unit;
             const y = cy + row*reach*unit;
             node.style.left = x+'px';
@@ -66,7 +65,7 @@
             wire('M'+x+' '+y+'H'+elbow+'V'+endY+'H'+port, i*.61);
             if (row && !mobile) {
                 const bend = x + dir*2*unit;
-                wire('M'+x+' '+y+'H'+bend+'V'+(y+row*2*unit)+'H'+(cx+dir*(inner-2)*unit),i*.88,true);
+                wire('M'+x+' '+y+'H'+bend+'V'+(y+row*2*unit)+'H'+(cx+dir*(inner-1)*unit),i*.88,true);
             }
         });
     }
