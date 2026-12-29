@@ -105,9 +105,9 @@ a[href="#faq"] .action-icon {width:15px;height:15px}
 .hero-actions .button-secondary:hover {background:#292929}
 .intro p {margin-inline:auto;text-wrap:balance;max-width:560px;color:#e3e3e3;font-size:clamp(16px,1.35vw,18px)}
 .hero-actions,.cta-actions {gap:14px;margin-top:38px;flex-wrap:wrap}
-.visual,.cta-section {position:relative;isolation:isolate;overflow:hidden;background:#410706}
+.visual {position:relative;isolation:isolate;overflow:hidden;background:#410706}
 canvas {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.visual:before,.cta-section:before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 65%,#08070991),repeating-linear-gradient(90deg,#ffffff14 0 1px,transparent 1px 25%),repeating-linear-gradient(#ffffff14 0 1px,transparent 1px 25%)}
+.visual:before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 65%,#08070991),repeating-linear-gradient(90deg,#ffffff14 0 1px,transparent 1px 25%),repeating-linear-gradient(#ffffff14 0 1px,transparent 1px 25%)}
 .platforms {border-top:var(--line);justify-content:space-between;padding:40px var(--pad);gap:18px;color:#dbd9d9}
 .platforms strong {gap:7px;font-size:clamp(16px,1.7vw,23px);font-weight:600;letter-spacing:-.045em}
 .platforms svg {width:1.35em;fill:currentColor}
@@ -198,16 +198,22 @@ details p {margin-top:16px}
 .active .faq-icon {transform:rotate(45deg)}
 .faq-answer {display:none;max-width:740px;padding-bottom:24px}
 .active .faq-answer {display:block}
-.cta-section {text-align:center}
-.cta-section:before {background:#080405a8}
+.footer {isolation:isolate;overflow:hidden;padding-bottom:0;background:#09090a}
+.footer .crop {filter:saturate(.7);object-position:center 40%}
+.footer:before {
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(#08050788,#09090ac9 46%,#09090ae6 78%,#09090a),var(--grain);
+    background-size:cover,144px;
+}
+.cta-section {text-align:center;padding:0 0 clamp(68px,8vw,112px);border:0}
+.cta-subtitle {color:#ddd}
 .cta-title {margin-bottom:20px}
 .cta-actions {justify-content:center}
 .cta-actions .button-secondary {background:#090909}
 .footer-grid {display:grid;grid-template-columns:2fr repeat(3,1fr);gap:28px}
 .footer-col {display:grid;align-content:start;gap:14px}
-.footer-col a,.footer-col p {color:#aaa;font-size:14px;max-width:230px}
+.footer-col a,.footer-col p {color:#c7c7c7;font-size:14px;max-width:230px}
 .footer-col a:hover {color:white}
-footer {padding-bottom:0}
 .footer-hero {font-size:min(19.2vw,250px);font-weight:700;letter-spacing:-.07em;text-align:center;line-height:1;margin:60px 0 0;color:var(--red)}
 #cost {width:min(90%,420px);background:#101010;border:var(--line);padding:30px}
 #cost h2 {font-size:32px;margin-bottom:16px}
