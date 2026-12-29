@@ -38,7 +38,7 @@
         if(x>75) tone=max(tone,tower(x,y,355,233,1),tower(x,y,91,204,.36)*.62);
         if(y>224 && y<239 && abs(x-355)<42+2*(y-224)+3*sin(x)) tone=.94;
         if(y>205+sin(x*.08)*3+x*.25 && x<280) tone+=.32;
-        return tone*min(1,x/105,(540-x)/55,y/22,(310-y)/54);
+        return tone*min(1,x/105,y/22,(310-y)/54);
     }
     for(let row=0; row<155; row++) {
         for(let col=0; col<270; col++) {
