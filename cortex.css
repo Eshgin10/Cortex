@@ -33,7 +33,6 @@ p {color:#b4b2b4;line-height:1.68;font-weight:400}
 .button span {display:flex}
 a[href="#faq"] .action-icon {width:15px;height:15px}
 .hero-header a[href="#faq"] {gap:10px}
-.tool-node b svg {width:59%;stroke:white;stroke-width:2.1}
 .button-primary {background:#d90000;border-color:#d90000}
 .button:hover {color:white;background:#2c2a2a}
 .button-primary:hover {background:#bd0000;border-color:#bd0000}
@@ -45,6 +44,7 @@ a[href="#faq"] .action-icon {width:15px;height:15px}
 .intro > * {pointer-events:auto}
 .intro .tag,.hero-actions {justify-content:center}
 .intro .tag {color:#ccc}
+.intro .tag:before {content:none}
 .hero-main {overflow:hidden;background:#09090a}
 .hero-main h1 {font-size:clamp(48px,5.6vw,76px);margin:24px 0;line-height:1.04}
 .agent-box {
@@ -53,12 +53,6 @@ a[href="#faq"] .action-icon {width:15px;height:15px}
     background:linear-gradient(110deg,#190808,#0a0909 48%,#200909);
     box-shadow:0 0 36px #f0000033,inset 0 0 25px #ff000010;
 }
-.agent-box:before,.agent-box:after {
-    content:"";position:absolute;top:-3px;bottom:-3px;width:5px;
-    background:linear-gradient(red 5px,transparent 5px calc(100% - 5px),red 0)
-}
-.agent-box:before {left:-3px}
-.agent-box:after {right:-3px}
 .scene,.network,.routes {position:absolute;inset:0;width:100%;height:100%}
 .scene {--unit:clamp(22px,2.7vw,36px);background:radial-gradient(ellipse at center,#22090970,transparent 68%)}
 .network:before {
@@ -77,16 +71,6 @@ a[href="#faq"] .action-icon {width:15px;height:15px}
     background:linear-gradient(145deg,#272729,#121213);box-shadow:0 8px 26px #0006;
 }
 .tool-node svg {width:48%;fill:none;stroke:#f6f5f4;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
-.tool-node b {
-    position:absolute;width:50%;height:50%;display:grid;place-items:center;left:100%;bottom:100%;
-    background:#e00000;color:white;font-size:calc(var(--unit) * .58);font-weight:500;
-}
-.tool-node:nth-last-child(-n+3) b {left:auto;right:100%}
-.tool-node:nth-child(4) b,.tool-node:last-child b {top:100%;bottom:auto}
-@media(min-width:601px) and (max-width:1100px){
-    .tool-node:nth-child(4) b {left:auto;right:100%}
-    .tool-node:last-child b {left:100%;right:auto}
-}
 @media(max-width:900px){
     .scene {--unit:clamp(19px,3vw,26px)}
     .hero-main h1 {font-size:clamp(38px,6.6vw,52px)}
@@ -97,7 +81,6 @@ a[href="#faq"] .action-icon {width:15px;height:15px}
     .hero-main h1 {font-size:clamp(34px,9vw,46px)}
     .hero-main .intro p {max-width:370px;margin-top:64px}
     .tool-node svg {width:57%}
-    .tool-node b,.tool-node:nth-child(3),.tool-node:nth-child(6) {display:none}
     .hero-main .intro {padding-top:54px}
     .hero-main .intro .tag {font-size:10px}
 }
