@@ -181,23 +181,30 @@ details p {margin-top:16px}
 .active .faq-icon {transform:rotate(45deg)}
 .faq-answer {display:none;max-width:740px;padding-bottom:24px}
 .active .faq-answer {display:block}
-.footer {isolation:isolate;overflow:hidden;padding-bottom:0;background:#09090a}
-.footer .crop {filter:saturate(.7);object-position:center 40%}
-.footer:before {
-    content:"";position:absolute;inset:0;z-index:-1;
-    background:linear-gradient(#08050788,#09090ac9 46%,#09090ae6 78%,#09090a),var(--grain);
-    background-size:cover,144px;
-}
-.cta-section {text-align:center;padding:0 0 clamp(68px,8vw,112px);border:0}
-.cta-subtitle {color:#ddd}
-.cta-title {margin-bottom:20px}
-.cta-actions {justify-content:center}
-.cta-actions .button-secondary {background:#090909}
-.footer-grid {display:grid;grid-template-columns:2fr repeat(3,1fr);gap:28px}
-.footer-col {display:grid;align-content:start;gap:14px}
-.footer-col a,.footer-col p {color:#c7c7c7;font-size:14px;max-width:230px}
+.footer {padding-block:clamp(44px,5vw,76px) clamp(44px,5vw,72px);border:0}
+.cta-section {display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:4%;padding:0;border:0}
+.cta-title {max-width:10em;margin-bottom:18px}
+.cta-subtitle {color:#c7c7c7}
+.cta-actions {margin-top:30px}
+.bridge {display:block;width:100%;fill:var(--red)}
+.footer-grid {display:grid;grid-template-columns:2fr repeat(3,1fr);gap:30px;margin-top:clamp(48px,5vw,76px)}
+.footer-col {display:grid;align-content:start;justify-items:start;gap:12px}
+.footer-col h3 {font-size:15px;letter-spacing:0;font-weight:550;margin:8px 0}
+.footer-col a,.footer-col p {font-size:14px;color:#b5b5b8}
 .footer-col a:hover {color:white}
-.footer-hero {font-size:min(19.2vw,250px);font-weight:700;letter-spacing:-.07em;text-align:center;line-height:1;margin:60px 0 0;color:var(--red)}
+.footer-col .action-icon {width:13px;height:13px;margin-left:4px}
+@media(max-width:850px){
+    .cta-section {grid-template-columns:1fr;text-align:center;gap:24px}
+    .cta-title {max-width:none}
+    .cta-actions {justify-content:center}
+    .bridge {max-width:510px;margin:auto}
+    .footer-grid {grid-template-columns:repeat(3,1fr);gap:24px 12px;margin-top:24px}
+    .footer-brand {grid-column:1/-1;gap:4px}
+}
+@media(max-width:440px){
+    .footer-col a {font-size:13px}
+    .footer-col .action-icon {display:none}
+}
 #cost {width:min(90%,420px);background:#101010;border:var(--line);padding:30px}
 #cost h2 {font-size:32px;margin-bottom:16px}
 #cost button {margin-top:20px}
@@ -228,7 +235,6 @@ details p {margin-top:16px}
     .feature:nth-of-type(even) .visual {order:0}
     .copy {padding:34px 0}
     .visual {min-height:270px}
-    .footer-grid {grid-template-columns:1fr 1fr}
     .simple-benefits-grid {grid-template-columns:1fr}
     .benefit-art {max-height:430px;width:100%}
     .benefit-preview {max-width:360px}
