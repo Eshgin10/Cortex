@@ -29,7 +29,11 @@ p {color:#b4b2b4;line-height:1.68;font-weight:400}
 .main-nav {margin-left:auto;gap:clamp(20px,3vw,48px);font-size:14px;font-weight:500;color:#d0ced0}
 .burger-menu,.main-nav .button {display:none}
 .button {min-height:48px;padding:0 24px;justify-content:center;gap:20px;font:500 14px var(--ui);border:1px solid #444;color:white;transition:background .2s}
-.button span {font-size:16px}
+.action-icon {display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.button span {display:flex}
+a[href="#faq"] .action-icon {width:15px;height:15px}
+.hero-header a[href="#faq"] {gap:10px}
+.tool-node b svg {width:59%;stroke:white;stroke-width:2.1}
 .button-primary {background:#d90000;border-color:#d90000}
 .button:hover {color:white;background:#2c2a2a}
 .button-primary:hover {background:#bd0000;border-color:#bd0000}
