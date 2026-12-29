@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cortex — AI agents for e-commerce</title>
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="cortex.css?v=grain1">
-    <link rel="stylesheet" href="motion.css?v=orbit2">
+    <link rel="stylesheet" href="cortex.css?v=network1">
+    <link rel="stylesheet" href="motion.css?v=network1">
     <script defer src="terrain.js"></script>
     <script defer src="benefit-art.js?v=grain1"></script>
-    <script defer src="motion.js?v=orbit2"></script>
+    <script defer src="motion.js?v=network1"></script>
 </head>
 <body>
     <section class="hero-section" id="hero">
@@ -36,18 +36,38 @@
             <main class="hero-main">
                 <div class="intro">
                     <div class="tag">E-commerce automation</div>
-                    <h1><span>AI agents for</span> <span>your store<em>.</em></span></h1>
+                    <h1>Build AI <span class="agent-box">agents</span> for your store<em>.</em></h1>
                     <p>Build agents that answer product questions, track orders, and guide shoppers through checkout.</p>
                     <div class="hero-actions">
                         <a class="button button-primary" href="#pricing">Get started <span>↗</span></a>
                         <a class="button button-secondary" href="#how-it-works">View code <span>&lt;/&gt;</span></a>
                     </div>
                 </div>
-                <div class="scene"><canvas id="terrain" aria-hidden="true"></canvas>
-<canvas id="field" aria-hidden="true"></canvas>
-<svg viewBox="0 0 100 100" class="monogram" aria-hidden="true"><defs>
-<linearGradient id="glass" x2="0.7" y2="1"><stop stop-color="#ff0000" stop-opacity=".42"/><stop offset=".45" stop-color="#450000" stop-opacity=".22"/><stop offset=".82" stop-color="#ff0000" stop-opacity=".35"/><stop offset="1" stop-color="#ff0000"/></linearGradient>
-</defs><path d="M92 24 53 2 9 27v46l44 25 39-22-17-10-22 13-27-15V36l27-15 22 13ZM74 39 53 27 32 39v22l21 12 21-12-12-7-9 5-8-4V45l8-4 9 5Z" fill-rule="evenodd"/></svg><span class="coord">01 / CX</span><button hidden class="motion-control" aria-label="Pause animations" title="Pause animations"></button></div>
+                <div class="scene">
+                    <canvas id="terrain" hidden aria-hidden="true"></canvas>
+                    <div class="network" aria-hidden="true">
+                        <svg class="routes"></svg>
+                        <div class="tool-node" data-tool="Store">
+                            <svg viewBox="0 0 24 24"><path d="M3 9l2-6h14l2 6a3 3 0 0 1-6 0 3 3 0 1 1-6 0 3 3 0 0 1-6 0ZM5 12v9h14v-9M10 21v-6h4v6"/></svg><b>+</b>
+                        </div>
+                        <div class="tool-node" data-tool="Email">
+                            <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+                        </div>
+                        <div class="tool-node" data-tool="Inventory">
+                            <svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5v4"/></svg><b>✓</b>
+                        </div>
+                        <div class="tool-node" data-tool="Messages">
+                            <svg viewBox="0 0 24 24"><path d="M21 11a9 8 0 0 1-9 8 11 11 0 0 1-4-.7L3 21l1.3-5.8A9 8 0 1 1 21 11Z"/><path d="M8 11h.2m3.7 0h.2m3.7 0h.2" stroke-width="2.6"/></svg><b>···</b>
+                        </div>
+                        <div class="tool-node" data-tool="Payments">
+                            <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 15h4"/></svg>
+                        </div>
+                        <div class="tool-node" data-tool="Analytics">
+                            <svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 16l5-6 3 2 6-8m-5 0h5v5"/></svg><b>↗</b>
+                        </div>
+                    </div>
+                    <button hidden class="motion-control" aria-label="Pause animations" title="Pause animations"></button>
+                </div>
             </main>
             <div class="platforms">
                 <small>Integrates with</small>
