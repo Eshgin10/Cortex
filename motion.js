@@ -1,6 +1,5 @@
 (() => {
     const scene = document.querySelector('.scene');
-    const control = scene.querySelector('button');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const active = new Set();
     const seen = new WeakSet();
@@ -114,25 +113,11 @@
             else if (btn.getAttribute('aria-expanded') === 'true') rise(btn.nextElementSibling);
         }));
 
-    function setMotion(value) {
-        enabled = value;
-        document.body.classList.toggle('moving',value);
-        control.classList.toggle('play',!value);
-        control.title = value ? 'Pause animations' : 'Play animations';
-        control.setAttribute('aria-label',control.title);
-        if (!value) {
-            active.forEach(animation => animation.cancel());
-        }
-
+    function syncMotion() {
+        enabled = !reduced.matches;
+        document.body.classList.toggle('moving',enabled);
+        if (!enabled) active.forEach(animation => animation.cancel());
     }
-    let paused = false;
-    try { paused = localStorage.getItem('cortex-paused') === 'true'; } catch {}
-    control.hidden = false;
-    control.addEventListener('click', () => {
-        setMotion(!enabled);
-        paused = !enabled;
-        try { localStorage.setItem('cortex-paused', String(paused)); } catch {}
-    });
-    reduced.addEventListener('change', () => setMotion(!reduced.matches && !paused));
-    setMotion(!reduced.matches && !paused);
+    reduced.addEventListener('change', syncMotion);
+    syncMotion();
 })();
