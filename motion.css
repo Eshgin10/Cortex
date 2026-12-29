@@ -1,6 +1,5 @@
-h1 > span { display:block }
-#field { z-index:0; pointer-events:none }
-.monogram { position:relative; overflow:visible; pointer-events:none }
+@keyframes current-flow { from {stroke-dashoffset:.15} to {stroke-dashoffset:-.85} }
+.moving .scene.running .pulse {animation:current-flow 3.8s linear infinite}
 .motion-control {
     position:absolute; bottom:14px; right:18px; width:40px; height:40px;
     background:#100809aa; border:1px solid #ffffff62; color:white;
@@ -8,11 +7,6 @@ h1 > span { display:block }
 .motion-control::before { content:""; display:block; margin:auto; width:4px; height:12px; border-inline:3px solid }
 .motion-control.play::before { width:0; height:0; border:7px solid transparent; border-left:10px solid; transform:translateX(5px) }
 .motion-control:hover { background:#990000 }
-.monogram .trace { stroke:#fff; stroke-width:1; fill:none; stroke-linecap:round; stroke-dasharray:0.09 0.91; opacity:0 }
-.monogram path { transform-origin:50% 50% }
-.moving .scene.running .trace { animation:trace 5s linear infinite }
-.moving .scene.running .trace.inner { animation-direction:reverse; animation-duration:3.8s }
-.moving .scene.running #terrain { animation:drift 20s ease-in-out infinite alternate }
 .moving .intro .tag:before { animation:signal 2.5s ease-in-out infinite }
 .moving .visual.running .crop { animation:drift 12s ease-in-out infinite alternate }
 .moving .visual.running .bars i { transform-origin:bottom; animation:volume 3s var(--lag) ease-in-out infinite }
@@ -30,7 +24,6 @@ h1 > span { display:block }
 .moving .main-nav a:not(.button) { background:linear-gradient(var(--red),var(--red)) left bottom / 0 1px no-repeat; transition:background-size .3s }
 .moving .main-nav a:hover { background-size:100% 1px }
 .moving .faq-icon { transition:transform .25s }
-@keyframes trace { 0% {stroke-dashoffset:1;opacity:0} 10%,87% {opacity:1} 100% {stroke-dashoffset:0;opacity:0} }
 @keyframes drift { from {scale:1.01} to {scale:1.1} }
 @keyframes signal { 0%,100% {opacity:1} 50% {opacity:.35} }
 @keyframes sheen { to {transform:translateX(110%)} }
