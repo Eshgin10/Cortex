@@ -1,13 +1,10 @@
 (() => {
     const scene = document.querySelector('.scene');
-    const logo = scene.querySelector('.monogram');
     const control = scene.querySelector('button');
-    const field = document.querySelector('#field');
-    const ctx = field.getContext('2d');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const active = new Set();
     const seen = new WeakSet();
-    let enabled = false, frame = 0, last = 0, time = 0;
+    let enabled = false;
     const ease = 'cubic-bezier(.16,1,.3,1)';
 
     function animate(el, frames, duration, delay = 0) {
@@ -20,77 +17,70 @@
         animate(el, [{opacity:0, transform:'translateY(22px)'}, {opacity:1,transform:'none'}], 660, delay);
     }
 
-    // Separate the two rings so each highlight travels its own perimeter.
-    const mark = logo.querySelector('path');
-    const rings = mark.getAttribute('d').match(/M[^Z]+Z/g).map((d,i) => {
-        const ring = mark.cloneNode();
-        ring.setAttribute('d', d);
-        ring.setAttribute('pathLength', '1');
-        const highlight = ring.cloneNode();
-        highlight.setAttribute('class', i ? 'trace inner' : 'trace');
-        logo.append(ring, highlight);
-        return ring;
-    });
-    mark.remove();
-
-    // Project successive rows of a moving mesh toward the viewer.
-    const accent = getComputedStyle(scene).getPropertyValue('--red').trim();
-    const sparks = Array.from({length:54}, () => [Math.random(), Math.random(), Math.random()]);
-    function sizeField() {
-        const ratio = Math.min(1.5, devicePixelRatio);
-        field.width = Math.round(scene.clientWidth * ratio);
-        field.height = Math.round(scene.clientHeight * ratio);
-        ctx.setTransform(field.width/600, 0, 0, field.height/600, 0, 0);
-    }
-    new ResizeObserver(sizeField).observe(scene);
-    function render(now) {
-        frame = requestAnimationFrame(render);
-        if (now - last < 1000/32) return;
-        time += Math.min(60, now-last)/1000;
-        last = now;
-        logo.style.transform = 'translateY(' + 5*Math.sin(time*1.25) + 'px)';
-        ctx.clearRect(0,0,600,600);
-        ctx.lineWidth = .85;
-        for (let row=0; row<26; row++) {
-            const depth = (row + (time*.95)%1)/26;
-            const phase = depth*6 - time*.6;
-            ctx.globalAlpha = Math.sin(depth*Math.PI) * .55;
-            ctx.strokeStyle = accent;
-            ctx.beginPath();
-            for (let u=-4; u<=604; u+=4) {
-                const v = (u-300)/300;
-                const wave = 18*Math.sin(v*5 + phase) + 10*Math.cos(8*v-phase*1.4);
-                const height = 472 + depth*164 - 108*v*v + wave;
-                ctx.lineTo(u,height);
+    // Snap the tool tiles and wire bends to a grid anchored at the headline.
+    const network = scene.querySelector('.network');
+    const box = document.querySelector('.agent-box');
+    const routes = network.querySelector('.routes');
+    const nodes = [...network.querySelectorAll('.tool-node')];
+    function drawNetwork() {
+        const bounds = scene.getBoundingClientRect();
+        const rect = box.getBoundingClientRect();
+        const cx = bounds.width/2, cy = rect.top - bounds.top + rect.height/2;
+        const unit = parseFloat(getComputedStyle(nodes[0]).width)/2;
+        const mobile = matchMedia('(max-width:600px)').matches;
+        const extent = Math.floor(cx/unit - 1.25);
+        const outer = Math.min(15,extent);
+        const inner = mobile ? outer : outer - (bounds.width < 1100 ? 2 : 3);
+        const reach = mobile ? 5 : 4;
+        network.style.setProperty('--cx', cx+'px');
+        network.style.setProperty('--cy', cy+'px');
+        routes.replaceChildren();
+        function wire(d, delay, rail=false) {
+            for(const type of [rail?'rail':'wire','pulse']) {
+                const line = document.createElementNS('http://www.w3.org/2000/svg','path');
+                line.setAttribute('d',d);
+                line.setAttribute('pathLength','1');
+                line.setAttribute('class',type);
+                line.style.animationDelay = -delay+'s';
+                routes.append(line);
             }
-            ctx.stroke();
         }
-        ctx.fillStyle = '#fff';
-        for(const [a,b,c] of sparks) {
-            const life = (b+time*(.035+c*.055))%1;
-            ctx.globalAlpha = Math.sin(life*Math.PI)*(.25+.7*c);
-            ctx.fillRect(a*600 + 14*Math.sin(time*.7+b*30), (1-life)*600, 1+c, 1+2*c);
-        }
-        ctx.globalAlpha = 1;
+        const edge = document.createElementNS('http://www.w3.org/2000/svg','rect');
+        edge.setAttribute('x',rect.left-bounds.left);
+        edge.setAttribute('y',rect.top-bounds.top);
+        edge.setAttribute('width',rect.width);
+        edge.setAttribute('height',rect.height);
+        edge.setAttribute('class','pulse');
+        edge.setAttribute('pathLength','1');
+        routes.append(edge);
+        nodes.forEach((node,i)=>{
+            const dir = i<3 ? -1 : 1;
+            const row = i%3-1;
+            if (mobile && !row) return;
+            const x = cx + dir*(row ? inner : outer)*unit;
+            const y = cy + row*reach*unit;
+            node.style.left = x+'px';
+            node.style.top = y+'px';
+            const port = cx+dir*rect.width/2;
+            const endY = cy + row*rect.height*.34;
+            const elbow = cx + dir*Math.ceil((rect.width/2 + Math.abs(x-cx))/(2*unit))*unit;
+            wire('M'+x+' '+y+'H'+elbow+'V'+endY+'H'+port, i*.61);
+            if (row && !mobile) {
+                const bend = x + dir*2*unit;
+                wire('M'+x+' '+y+'H'+bend+'V'+(y+row*2*unit)+'H'+(cx+dir*(inner-2)*unit),i*.88,true);
+            }
+        });
     }
-    function schedule() {
-        cancelAnimationFrame(frame);
-        if (enabled && !document.hidden && scene.classList.contains('running')) {
-            last = performance.now();
-            frame = requestAnimationFrame(render);
-        }
-    }
-    document.addEventListener('visibilitychange', schedule);
+    const layout = new ResizeObserver(drawNetwork);
+    [scene,box,nodes[0]].forEach(el=>layout.observe(el));
+    document.fonts.ready.then(drawNetwork);
+    drawNetwork();
 
     function enter(el) {
         if (seen.has(el) || !enabled) return;
         seen.add(el);
-        if (el === scene) {
-            rings.forEach((ring,i) => animate(ring, [
-                {strokeDasharray:'1',strokeDashoffset:1,fillOpacity:0,transform:'scale(.76) rotate(-18deg)'},
-                {strokeDasharray:'1',strokeDashoffset:0,fillOpacity:1,transform:'none'}
-            ], 1650, i*160));
-        } else if (el.matches('.visual')) {
+        if (el === scene) return;
+        if (el.matches('.visual')) {
             const widget = el.querySelector('.widget');
             animate(widget, [{clipPath:'inset(48% 50%)'},{clipPath:'inset(48% 0)'},{clipPath:'inset(0)'}], 850);
             widget.querySelectorAll('span,strong').forEach((item,i) => rise(item,330+i*165));
@@ -101,14 +91,14 @@
         } else if (el.matches('.footer-hero')) {
             animate(el,[{clipPath:'inset(100% 0 0)',letterSpacing:'.03em'},{clipPath:'inset(0)',letterSpacing:'-.07em'}],1100);
         } else if (el.matches('.intro')) {
-            el.querySelectorAll('.tag,h1>span,p,.hero-actions').forEach((child,i)=>rise(child,i*75));
+            el.querySelectorAll('.tag,p,.hero-actions').forEach((child,i)=>rise(child,i*75));
         } else rise(el);
     }
     const observer = new IntersectionObserver(entries => {
         for (const {target, isIntersecting} of entries) {
             target.classList.toggle('running',isIntersecting);
             if (isIntersecting && !target.matches('.benefit-art')) enter(target);
-            if (target === scene) schedule();
+
         }
     }, {threshold:0});
     document.querySelectorAll('.scene,.intro,.visual,.copy,section h2,.footer-hero,.benefit-art').forEach(el=>observer.observe(el));
@@ -132,10 +122,8 @@
         control.setAttribute('aria-label',control.title);
         if (!value) {
             active.forEach(animation => animation.cancel());
-            ctx.clearRect(0,0,600,600);
-            logo.style.transform = '';
         }
-        schedule();
+
     }
     let paused = false;
     try { paused = localStorage.getItem('cortex-paused') === 'true'; } catch {}
