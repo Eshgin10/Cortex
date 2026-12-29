@@ -25,6 +25,7 @@
         const bounds = scene.getBoundingClientRect();
         const rect = box.getBoundingClientRect();
         const cx = bounds.width/2, cy = rect.top - bounds.top + rect.height/2;
+        const tileCenter = cy + parseFloat(getComputedStyle(scene).getPropertyValue('--lift'));
         const unit = parseFloat(getComputedStyle(nodes[0]).width)/2;
         const mobile = matchMedia('(max-width:600px)').matches;
         const extent = Math.floor(cx/unit - 1.25);
@@ -32,10 +33,10 @@
         const inner = mobile ? outer : outer - (bounds.width < 1100 ? 2 : 3);
         const reach = 5;
         network.style.setProperty('--cx', cx+'px');
-        network.style.setProperty('--cy', cy+'px');
+        network.style.setProperty('--cy', tileCenter+'px');
         routes.replaceChildren();
-        function wire(d, delay, rail=false) {
-            for(const type of [rail?'rail':'wire','pulse']) {
+        function wire(d, delay) {
+            for(const type of ['wire','pulse']) {
                 const line = document.createElementNS('http://www.w3.org/2000/svg','path');
                 line.setAttribute('d',d);
                 line.setAttribute('pathLength','1');
@@ -56,17 +57,15 @@
             const dir = i<3 ? -1 : 1;
             const row = i%3-1;
             const x = cx + dir*(row ? inner : outer)*unit;
-            const y = cy + row*reach*unit;
+            const y = tileCenter + row*reach*unit;
             node.style.left = x+'px';
             node.style.top = y+'px';
             const port = cx+dir*rect.width/2;
             const endY = cy + row*rect.height*.34;
-            const elbow = cx + dir*Math.ceil((rect.width/2 + Math.abs(x-cx))/(2*unit))*unit;
-            wire('M'+x+' '+y+'H'+elbow+'V'+endY+'H'+port, i*.61);
-            if (row && !mobile) {
-                const bend = x + dir*2*unit;
-                wire('M'+x+' '+y+'H'+bend+'V'+(y+row*2*unit)+'H'+(cx+dir*(inner-1)*unit),i*.88,true);
-            }
+            const bend = row === 0 ? outer - 1.5 : inner - (mobile || bounds.width > 1100 ? 2 : 1.5);
+            const elbow = cx + dir*bend*unit;
+            const tileEdge = x - dir*unit;
+            wire('M'+port+' '+endY+'H'+elbow+'V'+y+'H'+tileEdge, i*.61);
         });
     }
     const layout = new ResizeObserver(drawNetwork);
