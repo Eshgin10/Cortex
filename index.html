@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cortex — AI agents for e-commerce</title>
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="cortex.css?v=bridge1">
-    <link rel="stylesheet" href="motion.css?v=relay1">
+    <link rel="stylesheet" href="cortex.css?v=ports1">
+    <link rel="stylesheet" href="motion.css?v=ports1">
     <script defer src="bridge.js"></script>
     <script defer src="terrain.js"></script>
     <script defer src="benefit-art.js?v=grain1"></script>
-    <script defer src="motion.js?v=tiles1"></script>
+    <script defer src="motion.js?v=ports1"></script>
 </head>
 <body>
     <section class="hero-section" id="hero">
@@ -36,7 +36,6 @@
 
             <main class="hero-main">
                 <div class="intro">
-                    <div class="tag">E-commerce automation</div>
                     <h1>Build AI <span class="agent-box">agents</span> for your store<em>.</em></h1>
                     <p>Build agents that answer product questions, track orders, and guide shoppers through checkout.</p>
                     <div class="hero-actions">
@@ -465,14 +464,15 @@
     <footer class="footer">
         <section class="cta-section" aria-labelledby="cta-title">
             <div class="cta-container">
-                <h2 class="cta-title" id="cta-title">Build your first agent<em>.</em></h2>
-                <p class="cta-subtitle">Explore the code or find a plan for your store.</p>
+                <div>
+                    <h2 class="cta-title" id="cta-title">Build your first agent<em>.</em></h2>
+                    <p class="cta-subtitle">Explore the code or find a plan for your store.</p>
+                </div>
                 <div class="cta-actions">
                     <a class="button button-primary" href="#pricing">Compare plans</a>
                     <a class="button button-secondary" href="#how-it-works">View code</a>
                 </div>
             </div>
-            <svg class="bridge" viewBox="0 0 540 310" aria-hidden="true"></svg>
         </section>
         <div class="footer-grid">
             <div class="footer-col footer-brand">
@@ -497,6 +497,7 @@
                 <a href="https://eshgin.com/">Portfolio <svg class="action-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
             </nav>
         </div>
+        <svg class="bridge" viewBox="0 0 540 310" aria-hidden="true"></svg>
     </footer>
     <script>
         const burger = document.querySelector('.burger-menu');
